@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu - PAWON</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="logo.png" alt="PAWON Logo" class="logo-img" />
+          <span class="logo-text">PAWON</span>
+        </div>
+        <div class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="menu.html" class="nav-link active">Menu</a></li>
+          <li>
+            <a href="menu.html" class="nav-link cart-link"
+              ><i class="cart-icon">🛒</i> Cart
+              <span class="cart-count">0</span></a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+      <h1>Menu Kami</h1>
+
+      <div class="menu-container">
+        <!-- Menu Items Grid -->
+        <div class="menu-items" id="menuItems">
+          <!-- Items will be dynamically loaded from script.js -->
+        </div>
+
+        <!-- Cart Sidebar -->
+         <aside class="cart-sidebar">
+          <h2>Keranjang</h2>
+          <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Keranjang kosong</p>
+          </div>
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Pajak (10%):</span>
+              <span id="tax">Rp 0</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total:</span>
+              <span id="total">Rp 0</span>
+            </div>
+          </div>
+          <button class="btn btn-success" id="checkoutBtn">Checkout</button>
+          <button class="btn btn-secondary" id="clearCartBtn">
+            Kosongkan Keranjang
+          </button>
+        </aside>
+      </div>
+        
+    </section>
+
+
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Ringkasan Pesanan</h2>
+
+        <div class="checkout-info">
+          <div class="info-group">
+            <label for="customerName">Nama Pelanggan:</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Masukkan nama Anda"
+              required
+            />
+          </div>
+
+          <div class="info-group">
+            <label for="customerPhone">No. Telepon:</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="Masukkan no. telepon"
+              required
+            />
+          </div>
+
+          <div class="info-group">
+            <label for="customerAddress">Alamat:</label>
+            <textarea
+              id="customerAddress"
+              placeholder="Masukkan alamat pengiriman"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+          <div class="order-details">
+            <h3>Detail Pesanan</h3>
+            <div id="checkoutItems"></div>
+          </div>
+
+          <div class="checkout-total">
+            <p>
+              <strong>Total: <span id="checkoutTotal">Rp 0</span></strong>
+            </p>
+          </div>
+        </div>
+
+        <h3>Metode Pembayaran</h3>
+        <div class="payment-methods">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="mandiri" checked />
+            <span class="payment-info">
+              <strong>Bank Mandiri</strong>
+              <br />Rekening: 1230005647890 <br />A/n: PT PAWON Jaya
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod" />
+            <span class="payment-info">
+              <strong>Bayar di Tempat (COD)</strong>
+            </span>
+          </label>
+        </div>
+
+        <button class="btn btn-success btn-large" id="confirmOrderBtn">
+          Konfirmasi Pesanan
+        </button>
+        <button class="btn btn-secondary btn-large" id="cancelOrderBtn">
+          Batal
+        </button>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+      <div class="modal-content">
+        <h2>✓ Pesanan Berhasil</h2>
+        <p>Terima kasih telah memesan di PAWON!</p>
+        <p id="successMessage"></p>
+        <p><strong>Silakan tunggu pesanan Anda.</strong></p>
+        <button class="btn btn-primary" id="continueShoppingBtn">
+          Lanjut Belanja
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 PAWON. Semua hak dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
